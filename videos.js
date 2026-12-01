@@ -11,12 +11,14 @@ const VIDEOS = [
   {
     title: "Long Video",
     youtubeId: "Lb0WUAjaG4g",
+    embed: false, // embedding is disabled on YouTube, so it opens in a new tab
     type: "long",
     description: "Talking head video with fast pace, good hook and precise cuts."
   },
   {
     title: "Long Video",
     youtubeId: "KeV8fSbF9UE",
+    embed: false, // embedding is disabled on YouTube, so it opens in a new tab
     type: "long",
     description: "Vlog-style edit covering the best spots to watch soccer games in Vancouver — fast cuts, dynamic captions, and a 20-30s hook to keep viewers hooked from the start."
   },
@@ -42,6 +44,7 @@ const VIDEOS = [
   {
     title: "Short",
     youtubeId: "RrWmsH3Q41o",
+    embed: false, // embedding is disabled on YouTube, so it opens in a new tab
     type: "short",
     description: "Talking-head short with animated captions and split-screen to simplify information and keep viewers watching."
   },
