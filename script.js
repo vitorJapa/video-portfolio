@@ -74,6 +74,10 @@ function embedUrl(video) {
 }
 
 function openModal(video) {
+  if (video.embed === false) {
+    window.open(`https://www.youtube.com/watch?v=${video.youtubeId}`, "_blank", "noopener");
+    return;
+  }
   modalPlayer.src = embedUrl(video);
   modalContent.classList.toggle("short", video.type === "short");
   modalOverlay.classList.remove("hidden");
@@ -92,6 +96,12 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
 
+// Scroll position where the sticky menu sits at the top of the screen
+function menuTop() {
+  const topbar = document.querySelector(".topbar");
+  return document.querySelector("main").offsetTop - topbar.offsetHeight;
+}
+
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
     filterBtns.forEach(b => b.classList.remove("active"));
@@ -101,6 +111,21 @@ filterBtns.forEach(btn => {
     shortSection.style.display = (filter === "all" || filter === "short") ? "" : "none";
     aboutSection.style.display = (filter === "about") ? "" : "none";
     contactSection.style.display = (filter === "contact") ? "" : "none";
+
+    // Keep the menu in view and bring the new section to the top
+    const navTop = menuTop();
+    if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: "smooth" });
+    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  });
+});
+
+// "Hire me" buttons jump to the contact tab
+const contactBtn = document.querySelector('.filter-btn[data-filter="contact"]');
+["nav-cta", "about-cta"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el && contactBtn) el.addEventListener("click", () => {
+    contactBtn.click();
+    window.scrollTo({ top: menuTop(), behavior: "smooth" });
   });
 });
 

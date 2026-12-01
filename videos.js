@@ -4,6 +4,8 @@
 //   Ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ  -> id is "dQw4w9WgXcQ"
 //   Ex: https://youtu.be/dQw4w9WgXcQ                  -> id is "dQw4w9WgXcQ"
 //   Ex: https://www.youtube.com/shorts/dQw4w9WgXcQ     -> id is "dQw4w9WgXcQ"
+// embed: false -> use this if the video can't play inside the site
+//   (embedding disabled on YouTube); clicking it opens YouTube in a new tab
 
 const VIDEOS = [
   {
@@ -17,6 +19,13 @@ const VIDEOS = [
     youtubeId: "KeV8fSbF9UE",
     type: "long",
     description: "Vlog-style edit covering the best spots to watch soccer games in Vancouver — fast cuts, dynamic captions, and a 20-30s hook to keep viewers hooked from the start."
+  },
+  {
+    title: "Long Video",
+    youtubeId: "H2Z0A2zjZ0M",
+    type: "long",
+    embed: false, // embedding is disabled on YouTube, so it opens in a new tab
+    description: "Travel vlog through Kamloops and Lac Le Jeune — cinematic shots, smooth pacing and storytelling that makes the viewer feel the trip."
   },
   {
     title: "Short",
@@ -48,6 +57,13 @@ const VIDEOS = [
     videoId: "DZI6L7yKFD9",
     type: "short",
     description: "Instagram Reel edit — scroll-stopping hook and dynamic pacing to maximize reach and saves."
+  },
+  {
+    title: "Reel",
+    platform: "instagram",
+    videoId: "DbbchKJynp5",
+    type: "short",
+    description: "Instagram Reel with a strong opening hook, dynamic captions and fast cuts built to keep viewers watching."
   },
   {
     title: "TikTok",

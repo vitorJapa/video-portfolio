@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Editing Portfolio</title>
+<title>Vitor Kihara — Video Editor</title>
+<meta name="description" content="Vitor Kihara — video editor for YouTube, Shorts, Reels and TikTok. Hooks, pacing and retention-focused edits.">
+<meta name="theme-color" content="#07090f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BPQF27FKXG"></script>
@@ -17,7 +22,7 @@
 <body>
 
 <header>
-  <div class="header-banner">
+  <div class="header-banner container">
     <picture>
       <source media="(max-width: 700px)" srcset="images/header-mobile.png">
       <img src="images/header.png" alt="Vitor — Video Editor">
@@ -25,22 +30,27 @@
   </div>
 </header>
 
-<main>
-  <nav>
-    <ul class="nav-menu">
-      <li class="filter-btn active" data-filter="about">About Me</li>
-      <li class="filter-btn" data-filter="all">All</li>
-      <li class="filter-btn" data-filter="long">Long Videos</li>
-      <li class="filter-btn" data-filter="short">9:16 Videos</li>
-      <li class="filter-btn" data-filter="contact">Contact</li>
-    </ul>
-  </nav>
+<nav class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Vitor<span class="brand-dot">.</span></span>
+    <div class="nav-menu" role="tablist">
+      <button class="filter-btn active" data-filter="about">About</button>
+      <button class="filter-btn" data-filter="all">All work</button>
+      <button class="filter-btn" data-filter="long">Long videos</button>
+      <button class="filter-btn" data-filter="short">9:16</button>
+      <button class="filter-btn" data-filter="contact">Contact</button>
+    </div>
+    <button class="nav-cta" id="nav-cta">Hire me</button>
+  </div>
+</nav>
 
+<main>
   <div class="content">
   <section id="about-section">
-    <h2 class="section-title">About Me</h2>
+    <span class="eyebrow">About me</span>
+    <h2 class="section-title">I think like an engineer and edit like a creator.</h2>
     <div class="about-bio">
-      <p>I'm a video editor helping creators and brands grow on YouTube, TikTok, and Instagram — specializing in long-form videos and short-form content like Shorts and Reels, edited in CapCut.</p>
+      <p class="lead">I'm a video editor helping creators and brands grow on YouTube, TikTok, and Instagram — specializing in long-form videos and short-form content like Shorts and Reels, edited in CapCut.</p>
       <p>But here's what makes me different: before I picked up a timeline, I spent 6+ years in IT and software development. That background didn't disappear — it became my edge.</p>
       <p>I think like an engineer and edit like a creator. Every project I take on gets the same discipline I'd apply to a software deployment: tight deadlines, clean communication, and zero guesswork.</p>
 
@@ -55,7 +65,7 @@
           <p>Hooks, pacing, and captions built to maximize watch time and keep viewers watching.</p>
           <img src="images/hooks.gif" alt="Hooks example" class="card-gif">
         </div>
-<div class="about-card">
+        <div class="about-card">
           <div class="about-card-title">🎨 Color Grading</div>
           <p>Before &amp; after color correction — transforming flat footage into cinematic, eye-catching visuals.</p>
           <img src="images/color-comparison.gif" alt="Color grading comparison" class="card-gif">
@@ -78,28 +88,43 @@
         </div>
       </div>
 
-      <blockquote class="about-quote">
-        "Views don't come from luck — they come from hooks that stop the scroll, pacing that holds attention, and edits that make people hit subscribe."
-      </blockquote>
-      <img src="images/stw.gif" alt="Stop the scroll example" class="quote-gif">
+      <div class="quote-block">
+        <img src="images/stw.gif" alt="Stop the scroll example" class="quote-gif">
+        <div>
+          <blockquote class="about-quote">
+            “Views don't come from luck — they come from hooks that stop the scroll, pacing that holds attention, and edits that make people hit subscribe.”
+          </blockquote>
+          <button class="btn-primary" id="about-cta">Let's work together →</button>
+        </div>
+      </div>
 
-      <p>Whether you need a polished long-form video or a scroll-stopping Short, I'll bring the creative eye <em>and</em> the technical discipline to get it done right — and on time. Let's build something worth watching.</p>
+      <p class="about-closing">Whether you need a polished long-form video or a scroll-stopping Short, I'll bring the creative eye <em>and</em> the technical discipline to get it done right — and on time. Let's build something worth watching.</p>
     </div>
   </section>
 
   <section id="long-section" style="display:none">
-    <h2 class="section-title">Long Videos</h2>
+    <span class="eyebrow">Portfolio</span>
+    <h2 class="section-title">Long videos</h2>
     <div class="grid" id="long-grid"></div>
   </section>
 
   <section id="short-section" style="display:none">
-    <h2 class="section-title">9:16 Videos</h2>
+    <span class="eyebrow">Portfolio</span>
+    <h2 class="section-title">Shorts, Reels &amp; TikToks</h2>
     <div class="grid shorts" id="short-grid"></div>
   </section>
 
   <section id="contact-section" style="display:none">
-    <h2 class="section-title">Contact</h2>
-    <p class="contact-intro">Have a project in mind? Whether it's a YouTube video, a Short, or a Reel — let's talk. Fill out the form below and I'll get back to you as soon as possible.</p>
+    <div class="contact-layout">
+    <div class="contact-info">
+      <span class="eyebrow">Contact</span>
+      <h2 class="section-title">Have a project in mind?</h2>
+      <p class="contact-intro">Whether it's a YouTube video, a Short, or a Reel — let's talk. Fill out the form and I'll get back to you as soon as possible.</p>
+      <ul class="contact-links">
+        <li><a href="https://www.youtube.com/@RotadaTacaa" target="_blank" rel="noopener">YouTube ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/vitorkihara/?locale=en" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+    </div>
     <form class="contact-form" id="contact-form">
       <h3>Get in touch</h3>
       <div data-fs-success class="form-success"></div>
@@ -117,22 +142,26 @@
       <textarea id="message" name="message" rows="5" data-fs-field required></textarea>
       <span data-fs-error="message" class="field-error"></span>
 
-      <button type="submit" data-fs-submit-btn>Send</button>
+      <button type="submit" data-fs-submit-btn>Send message</button>
     </form>
+    </div>
   </section>
   </div>
 </main>
 
 <footer>
-  Made by Vitor Kihara •
-  <a href="https://www.youtube.com/@RotadaTacaa" target="_blank" style="color:inherit">YouTube</a>
-  •
-  <a href="https://www.linkedin.com/in/vitorkihara/?locale=en" target="_blank" style="color:inherit">LinkedIn</a>
+  <div class="footer-inner">
+    <span>© Vitor Kihara — Video Editor</span>
+    <span class="footer-links">
+      <a href="https://www.youtube.com/@RotadaTacaa" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/in/vitorkihara/?locale=en" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
 </footer>
 
 <div class="modal-overlay hidden" id="modal-overlay">
   <div class="modal-content" id="modal-content">
-    <button class="modal-close" id="modal-close">&times;</button>
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <iframe id="modal-player" class="modal-player" src="" title="YouTube video player" frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
