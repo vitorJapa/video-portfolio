@@ -2,8 +2,6 @@ const longGrid = document.getElementById("long-grid");
 const shortGrid = document.getElementById("short-grid");
 const longSection = document.getElementById("long-section");
 const shortSection = document.getElementById("short-section");
-const aboutSection = document.getElementById("about-section");
-const contactSection = document.getElementById("contact-section");
 const modalOverlay = document.getElementById("modal-overlay");
 const modalContent = document.getElementById("modal-content");
 const modalPlayer = document.getElementById("modal-player");
@@ -20,11 +18,13 @@ function thumbUrl(video) {
 }
 
 const PLATFORM_LABELS = { instagram: "Instagram Reel", tiktok: "TikTok" };
-const PLATFORM_COLORS = { instagram: "linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)", tiktok: "linear-gradient(135deg,#010101,#69c9d0)" };
 
 function createCard(video) {
   const card = document.createElement("div");
   card.className = "card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `Play: ${video.description || video.title}`);
   const platform = video.platform || "youtube";
   const thumb = thumbUrl(video);
 
@@ -36,7 +36,7 @@ function createCard(video) {
   } else if (thumb) {
     thumbHtml = `<img src="${thumb}" alt="${video.title}" loading="lazy">`;
   } else {
-    thumbHtml = `<div class="platform-placeholder" style="background:${PLATFORM_COLORS[platform]}">
+    thumbHtml = `<div class="platform-placeholder">
          <span class="platform-label">${PLATFORM_LABELS[platform] || platform}</span>
        </div>`;
   }
@@ -44,7 +44,7 @@ function createCard(video) {
   card.innerHTML = `
     <div class="thumb-wrap">
       ${thumbHtml}
-      <div class="play-icon"></div>
+      <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play</span>
     </div>
     <div class="card-body">
       <h3>${video.title}</h3>
@@ -59,6 +59,9 @@ function createCard(video) {
   }
 
   card.addEventListener("click", () => openModal(video));
+  card.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(video); }
+  });
   return card;
 }
 
@@ -127,36 +130,14 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
 
-// Scroll position where the sticky menu sits at the top of the screen
-function menuTop() {
-  const topbar = document.querySelector(".topbar");
-  return document.querySelector("main").offsetTop - topbar.offsetHeight;
-}
-
 filterBtns.forEach(btn => {
   btn.addEventListener("click", () => {
-    filterBtns.forEach(b => b.classList.remove("active"));
+    filterBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
     const filter = btn.dataset.filter;
     longSection.style.display = (filter === "all" || filter === "long") ? "" : "none";
     shortSection.style.display = (filter === "all" || filter === "short") ? "" : "none";
-    aboutSection.style.display = (filter === "about") ? "" : "none";
-    contactSection.style.display = (filter === "contact") ? "" : "none";
-
-    // Keep the menu in view and bring the new section to the top
-    const navTop = menuTop();
-    if (window.scrollY > navTop) window.scrollTo({ top: navTop, behavior: "smooth" });
-    btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-  });
-});
-
-// "Hire me" buttons jump to the contact tab
-const contactBtn = document.querySelector('.filter-btn[data-filter="contact"]');
-["nav-cta", "about-cta"].forEach(id => {
-  const el = document.getElementById(id);
-  if (el && contactBtn) el.addEventListener("click", () => {
-    contactBtn.click();
-    window.scrollTo({ top: menuTop(), behavior: "smooth" });
   });
 });
 

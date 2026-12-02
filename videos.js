@@ -24,20 +24,20 @@ const VIDEOS = [
     youtubeId: "KeV8fSbF9UE",
     embed: false, // embedding is disabled on YouTube, so it opens in a new tab
     type: "long",
-    description: "Vlog-style edit covering the best spots to watch soccer games in Vancouver — fast cuts, dynamic captions, and a 20-30s hook to keep viewers hooked from the start."
+    description: "Vlog-style edit covering the best spots to watch soccer games in Vancouver: fast cuts, dynamic captions, and a 20-30s hook to keep viewers hooked from the start."
   },
   {
     title: "Long Video",
     youtubeId: "H2Z0A2zjZ0M",
     type: "long",
     embed: false, // embedding is disabled on YouTube, so it opens in a new tab
-    description: "Travel vlog through Kamloops and Lac Le Jeune — cinematic shots, smooth pacing and storytelling that makes the viewer feel the trip."
+    description: "Travel vlog through Kamloops and Lac Le Jeune: cinematic shots, smooth pacing and storytelling that makes the viewer feel the trip."
   },
   {
     title: "Short",
     youtubeId: "7B5qzAltKA8",
     type: "short",
-    description: "Cinematic short covering the World Cup opening ceremony — bold captions and viral hook to grab attention in the first 3 seconds."
+    description: "Cinematic short covering the World Cup opening ceremony, with bold captions and viral hook to grab attention in the first 3 seconds."
   },
   {
     title: "Short",
@@ -64,14 +64,14 @@ const VIDEOS = [
     videoId: "7672487777254034709",
     poster: "videos/tiktok-7672487777254034709.jpg",
     type: "short",
-    description: "AI-powered edit recreating an iconic soccer moment — blending real match footage with AI to bring a legendary play back to life."
+    description: "AI-powered edit recreating an iconic soccer moment, blending real match footage with AI to bring a legendary play back to life."
   },
   {
     title: "Reel",
     file: "videos/DbybYe2pj6S.mp4",
     poster: "videos/DbybYe2pj6S.jpg",
     type: "short",
-    description: "Slow-motion effect breakdown — speed ramping and clean captions that make a simple moment feel cinematic."
+    description: "Slow-motion effect breakdown: speed ramping and clean captions that make a simple moment feel cinematic."
   },
   {
     title: "Reel",
