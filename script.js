@@ -8,9 +8,11 @@ const modalOverlay = document.getElementById("modal-overlay");
 const modalContent = document.getElementById("modal-content");
 const modalPlayer = document.getElementById("modal-player");
 const modalClose = document.getElementById("modal-close");
+const modalVideo = document.getElementById("modal-video");
 const filterBtns = document.querySelectorAll(".filter-btn");
 
 function thumbUrl(video) {
+  if (video.poster) return video.poster;
   if (!video.platform || video.platform === "youtube") {
     return `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
   }
@@ -26,11 +28,18 @@ function createCard(video) {
   const platform = video.platform || "youtube";
   const thumb = thumbUrl(video);
 
-  const thumbHtml = thumb
-    ? `<img src="${thumb}" alt="${video.title}" loading="lazy">`
-    : `<div class="platform-placeholder" style="background:${PLATFORM_COLORS[platform]}">
+  let thumbHtml;
+  if (video.file) {
+    // Self-hosted video: poster image + muted preview on hover
+    thumbHtml = `<video class="thumb-video" src="${video.file}" poster="${video.poster || ""}"
+                   muted loop playsinline preload="none" aria-label="${video.title}"></video>`;
+  } else if (thumb) {
+    thumbHtml = `<img src="${thumb}" alt="${video.title}" loading="lazy">`;
+  } else {
+    thumbHtml = `<div class="platform-placeholder" style="background:${PLATFORM_COLORS[platform]}">
          <span class="platform-label">${PLATFORM_LABELS[platform] || platform}</span>
        </div>`;
+  }
 
   card.innerHTML = `
     <div class="thumb-wrap">
@@ -42,6 +51,13 @@ function createCard(video) {
       <p>${video.description || ""}</p>
     </div>
   `;
+
+  const preview = card.querySelector(".thumb-video");
+  if (preview && window.matchMedia("(hover: hover)").matches) {
+    card.addEventListener("mouseenter", () => { preview.play().catch(() => {}); });
+    card.addEventListener("mouseleave", () => { preview.pause(); preview.currentTime = 0; });
+  }
+
   card.addEventListener("click", () => openModal(video));
   return card;
 }
@@ -69,11 +85,23 @@ function render() {
 function embedUrl(video) {
   const platform = video.platform || "youtube";
   if (platform === "instagram") return `https://www.instagram.com/p/${video.videoId}/embed/`;
-  if (platform === "tiktok")    return `https://www.tiktok.com/embed/v2/${video.videoId}`;
+  if (platform === "tiktok")    return `https://www.tiktok.com/player/v1/${video.videoId}?autoplay=1&description=0&music_info=0`;
   return `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1`;
 }
 
 function openModal(video) {
+  if (video.file) {
+    modalPlayer.style.display = "none";
+    modalVideo.style.display = "";
+    modalVideo.src = video.file;
+    modalVideo.poster = video.poster || "";
+    modalContent.classList.toggle("short", video.type === "short");
+    modalOverlay.classList.remove("hidden");
+    modalVideo.play().catch(() => {});
+    return;
+  }
+  modalVideo.style.display = "none";
+  modalPlayer.style.display = "";
   if (video.embed === false) {
     window.open(`https://www.youtube.com/watch?v=${video.youtubeId}`, "_blank", "noopener");
     return;
@@ -86,6 +114,9 @@ function openModal(video) {
 function closeModal() {
   modalOverlay.classList.add("hidden");
   modalPlayer.src = "";
+  modalVideo.pause();
+  modalVideo.removeAttribute("src");
+  modalVideo.load();
 }
 
 modalClose.addEventListener("click", closeModal);

@@ -4,6 +4,10 @@
 //   Ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ  -> id is "dQw4w9WgXcQ"
 //   Ex: https://youtu.be/dQw4w9WgXcQ                  -> id is "dQw4w9WgXcQ"
 //   Ex: https://www.youtube.com/shorts/dQw4w9WgXcQ     -> id is "dQw4w9WgXcQ"
+// Self-hosted video (downloaded into the "videos" folder):
+//   file: "videos/NAME.mp4", poster: "videos/NAME.jpg"  (no youtubeId needed)
+// TikTok: platform: "tiktok", videoId: "the number in the TikTok link"
+//   poster: "videos/NAME.jpg" -> cover image shown on the card
 // embed: false -> use this if the video can't play inside the site
 //   (embedding disabled on YouTube); clicking it opens YouTube in a new tab
 
@@ -55,23 +59,39 @@ const VIDEOS = [
     description: "Fast-paced soccer highlight edit with dynamic captions, color correction and sound effects to maximize engagement."
   },
   {
-    title: "Reel",
-    platform: "instagram",
-    videoId: "DZI6L7yKFD9",
+    title: "TikTok",
+    platform: "tiktok",
+    videoId: "7672487777254034709",
+    poster: "videos/tiktok-7672487777254034709.jpg",
     type: "short",
-    description: "Instagram Reel edit — scroll-stopping hook and dynamic pacing to maximize reach and saves."
+    description: "AI-powered edit recreating an iconic soccer moment — blending real match footage with AI to bring a legendary play back to life."
   },
   {
     title: "Reel",
-    platform: "instagram",
-    videoId: "DbbchKJynp5",
+    file: "videos/DbybYe2pj6S.mp4",
+    poster: "videos/DbybYe2pj6S.jpg",
     type: "short",
-    description: "Instagram Reel with a strong opening hook, dynamic captions and fast cuts built to keep viewers watching."
+    description: "Slow-motion effect breakdown — speed ramping and clean captions that make a simple moment feel cinematic."
+  },
+  {
+    title: "Reel",
+    file: "videos/DbgOjHVKKJE.mp4",
+    poster: "videos/DbgOjHVKKJE.jpg",
+    type: "short",
+    description: "Meme edit: a lightning strike can't wake him up, but a bag of chips does. Comedic timing and well-placed cuts make the punchline land."
+  },
+  {
+    title: "Reel",
+    file: "videos/DY5W5B5qbGr.mp4",
+    poster: "videos/DY5W5B5qbGr.jpg",
+    type: "short",
+    description: "Mortal Kombat-inspired meme: Caleb picks the champion in the ultimate toy fight, with fighting-game scoreboards, a tournament bracket and epic \"FIGHT!\" and \"YOU WIN!\" moments."
   },
   {
     title: "TikTok",
     platform: "tiktok",
     videoId: "7652221320582663432",
+    poster: "videos/tiktok-7652221320582663432.jpg",
     type: "short",
     description: "TikTok edit with strong hook, on-screen text, and fast cuts built for the For You Page algorithm."
   }
